@@ -4455,6 +4455,8 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 @media screen and (min-width: 981px) {
 	.spotlight .image { width: 50%; }
 	.spotlight .content { width: 50%; }
+	/* room for the "Indicazioni" links pinned to the bottom-right corner */
+	.spotlight .content { padding-bottom: 3em; }
 }
 
 /* Sage line above the closing "Ci vediamo il 5 giugno!" section */
@@ -4469,6 +4471,7 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 		background-repeat: no-repeat;
 	}
 }
+
 
 /* ==========================================================================
    Icons: the 6 icons the site uses, inlined as SVG instead of loading the whole
@@ -4505,3 +4508,135 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 #photos .photos-soon { font-style: italic; }
 #photos .photos-actions[hidden] { display: none; }
 #photos .button.primary { background: #ffffff !important; color: #2e3b2c !important; }
+.icon.fa-utensils { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 416 512'%3E%3Cpath transform='matrix(1 0 0 -1 0 448)' d='M207.9 432.8c0.799805 -4.7002 16.0996 -94.5 16.0996 -128.8c0 -52.2998 -27.7998 -89.5996 -68.9004 -104.6l12.9004 -238.101c0.700195 -13.7002 -10.2002 -25.2998 -24 -25.2998h-64c-13.7002 0 -24.7002 11.5 -24 25.2998l12.9004 238.101 c-41.2002 15 -68.9004 52.3994 -68.9004 104.6c0 34.4004 15.2998 124.1 16.0996 128.8c3.2002 20.2998 45.3008 20.6006 47.9004 -1.09961v-141.2c1.2998 -3.40039 15.0996 -3.2002 16 0c1.40039 25.2998 7.90039 139.2 8 141.8c3.2998 20.7998 44.7002 20.7998 47.9004 0 c0.199219 -2.7002 6.59961 -116.5 8 -141.8c0.899414 -3.2002 14.7998 -3.40039 16 0v141.2c2.59961 21.5996 44.7998 21.3994 48 1.09961zM327.1 147.1c-156.5 122.4 -17.5996 300.9 64.9004 300.9c13.2998 0 24 -10.7998 24 -24v-464c0 -13.2998 -10.7002 -24 -24 -24h-56 c-14 0 -25.0996 12 -23.9004 26z'/%3E%3C/svg%3E"); }
+.icon.fa-birthday-cake { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath transform='matrix(1 0 0 -1 0 448)' d='M448 64c-28.0195 0 -31.2598 32 -74.5 32c-43.4297 0 -46.8252 -32 -74.75 -32c-27.6953 0 -31.4541 32 -74.75 32c-42.8418 0 -47.2178 -32 -74.5 -32c-28.1484 0 -31.2021 32 -74.75 32c-43.5469 0 -46.6533 -32 -74.75 -32v80c0 26.5 21.5 48 48 48h16v144h64v-144h64 v144h64v-144h64v144h64v-144h16c26.5 0 48 -21.5 48 -48v-80zM448 -64h-448v96c43.3564 0 46.7666 32 74.75 32c27.9512 0 31.2529 -32 74.75 -32c42.8428 0 47.2168 32 74.5 32c28.1484 0 31.2012 -32 74.75 -32c43.3574 0 46.7666 32 74.75 32 c27.4883 0 31.252 -32 74.5 -32v-96zM96 352c-17.75 0 -32 14.25 -32 32c0 31 32 23 32 64c12 0 32 -29.5 32 -56s-14.25 -40 -32 -40zM224 352c-17.75 0 -32 14.25 -32 32c0 31 32 23 32 64c12 0 32 -29.5 32 -56s-14.25 -40 -32 -40zM352 352c-17.75 0 -32 14.25 -32 32 c0 31 32 23 32 64c12 0 32 -29.5 32 -56s-14.25 -40 -32 -40z'/%3E%3C/svg%3E"); }
+.icon.fa-music { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath transform='matrix(1 0 0 -1 0 448)' d='M470.38 446.49c3.03613 0.957031 6.26953 1.47949 9.62012 1.47949c17.6514 0 31.9834 -14.3223 32 -31.9697v-352c0 -35.3496 -43 -64 -96 -64s-96 28.6602 -96 64s43 64 96 64c11.0361 -0.0605469 21.7158 -1.4248 32 -3.92969v184.609l-256 -75v-233.68 c0 -35.3398 -43 -64 -96 -64s-96 28.6602 -96 64s43 64 96 64c11.0352 -0.0625 21.7139 -1.42285 32 -3.91992v261.41c0.00878906 14.3125 9.43359 26.4336 22.4102 30.5098z'/%3E%3C/svg%3E"); }
+
+/* Programma della giornata (#schedule): vertical timeline with an icon circle per step */
+/* The schedule is a card at the top of "Informazioni utili", styled like the info cards */
+#schedule { background: #f3f6f2; border: 1px solid #dce6da; padding: 2.5em 1.5em 2em; margin: 0 0 1.5em 0; }
+#schedule > h3 { margin: 0 0 1.75em 0; }
+#schedule .schedule-note { margin: 1.75em 0 0 0; font-size: 0.8em; font-style: italic; color: #4f6b4b !important; }
+#schedule .schedule-calendar { display: inline-block; margin-top: 0.75em; font-size: 0.8em; }
+/* With "Quando" gone there are 3 info cards: let the last one span the full width */
+@media screen and (min-width: 737px) {
+	#three .features li:last-child:nth-child(odd) { width: 100%; }
+}
+@media screen and (max-width: 736px) {
+	#schedule { padding: 2em 0.75em 1.75em; }
+}
+
+#schedule .timeline {
+	position: relative;
+	list-style: none;
+	max-width: 30em;
+	margin: 0 auto;
+	padding: 0;
+	text-align: left;
+}
+
+/* the vertical line through the centers of the circles (time column + gap + half a circle) */
+#schedule .timeline:before {
+	content: '';
+	position: absolute;
+	left: calc(4.5em + 1em + 1.4em - 1px);
+	top: 1.4em;
+	bottom: 1.4em;
+	width: 2px;
+	background: #c5d4c2; /* visible on the tinted background */
+}
+
+#schedule .timeline li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 4.5em 2.8em 1fr;
+	column-gap: 1em;
+	align-items: center;
+	padding: 0;
+	margin: 0 0 1.75em 0;
+}
+
+#schedule .timeline li:last-child { margin-bottom: 0; }
+
+#schedule .timeline .time {
+	text-align: right;
+	font-weight: 600;
+	color: #4f6b4b;
+}
+
+#schedule .timeline .marker {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.8em;
+	height: 2.8em;
+	border-radius: 50%;
+	background: #8fa88a;
+	box-shadow: 0 0 0 4px #f3f6f2; /* ring in the section color so the line looks interrupted by the circle */
+}
+
+#schedule .timeline .marker .icon { color: #ffffff; font-size: 1.15em; line-height: 1; }
+#schedule .timeline .marker .icon:before { vertical-align: middle; }
+
+#schedule .timeline h3 { margin: 0 0 0.15em 0; font-size: 0.9em; }
+#schedule .timeline p { margin: 0; font-size: 0.9em; line-height: 1.4; }
+
+@media screen and (max-width: 736px) {
+	#schedule .timeline:before { left: calc(3.6em + 0.75em + 1.4em - 1px); }
+	#schedule .timeline li { grid-template-columns: 3.6em 2.8em 1fr; column-gap: 0.75em; }
+}
+
+/* Personal quotes in the photo boxes: a Parisienne quotation mark, slightly larger italic text
+   and a short white line that separates them from the practical details below */
+#two .spotlight .box-quote {
+	position: relative;
+	font-size: 1.1em;
+	line-height: 1.55;
+	margin-bottom: 1.25em;
+	padding-bottom: 1.25em;
+}
+#two .spotlight .box-quote:before {
+	content: '\201C';
+	display: block;
+	font-family: 'Parisienne', cursive;
+	font-size: 4.5em;
+	line-height: 1;
+	height: 0.5em;
+	color: #ffffff;
+}
+#two .spotlight .box-quote:after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 3em;
+	height: 2px;
+	background: #ffffff;
+}
+@media screen and (max-width: 980px) {
+	#two .spotlight .box-quote:after { left: 50%; transform: translateX(-50%); }
+}
+
+
+/* ==========================================================================
+   Banner overlay: lighter photo with a dark sage band behind the title and date
+   (replaces the template's flat 50% black layer). Edges get a light #8fa88a sage tint.
+   ========================================================================== */
+body.landing #page-wrapper {
+	background-image:
+		linear-gradient(rgba(143, 168, 138, 0.15) 0%, rgba(47, 62, 52, 0.55) 35%, rgba(47, 62, 52, 0.55) 60%, rgba(143, 168, 138, 0.15) 85%),
+		url("../../images/banner.jpg");
+	background-attachment: scroll, fixed; /* the band stays on the banner while the photo stays fixed */
+	background-size: 100% 100vh, cover;
+	background-position: top, center bottom;
+	background-repeat: no-repeat;
+}
+@media screen and (max-width: 980px) {
+	body.is-mobile.landing #banner {
+		background-image:
+			linear-gradient(rgba(143, 168, 138, 0.15) 0%, rgba(47, 62, 52, 0.55) 25%, rgba(47, 62, 52, 0.55) 55%, rgba(143, 168, 138, 0.15) 75%),
+			url("../../images/banner-mobile.jpg");
+	}
+}
+#banner h2, #banner p { text-shadow: 0 2px 14px rgba(31, 42, 30, 0.6); }
