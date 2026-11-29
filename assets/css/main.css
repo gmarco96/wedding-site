@@ -4594,15 +4594,35 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 	font-size: 1.1em;
 	line-height: 1.55;
 	margin-bottom: 1.25em;
+	padding-top: 1.6em; /* room for the quotation mark above the text */
 	padding-bottom: 1.25em;
 }
 #two .spotlight .box-quote:before {
+	/* big faint quotation mark above the quote. In Parisienne the visible mark sits inside its
+	   character box from 0.14em to 0.34em across and 0.02em to 0.17em down, so the offsets below
+	   are relative to the mark itself, not to the box */
 	content: '\201C';
-	display: block;
+	position: absolute;
+	top: 0;
+	left: -0.13em;
 	font-family: 'Parisienne', cursive;
-	font-size: 4.5em;
+	font-size: 8em;
 	line-height: 1;
-	height: 0.5em;
+	color: rgba(255, 255, 255, 0.45);
+	pointer-events: none;
+}
+#two .spotlight .box-quote em,
+#two .spotlight .box-quote .box-quote-sig { position: relative; z-index: 1; }
+
+/* your signature under the quote, in the banner's script */
+#two .spotlight .box-quote .box-quote-sig {
+	display: block;
+	margin-top: 0.3em;
+	font-family: 'Parisienne', cursive;
+	font-style: normal;
+	font-size: 1.45em;
+	line-height: 1.2;
+	text-align: right;
 	color: #ffffff;
 }
 #two .spotlight .box-quote:after {
@@ -4616,6 +4636,8 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 }
 @media screen and (max-width: 980px) {
 	#two .spotlight .box-quote:after { left: 50%; transform: translateX(-50%); }
+	#two .spotlight .box-quote:before { left: 50%; margin-left: -0.24em; } /* centres the visible mark */
+	#two .spotlight .box-quote .box-quote-sig { text-align: center; }
 }
 
 
