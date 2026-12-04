@@ -4457,6 +4457,14 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 	.spotlight .content { width: 50%; }
 	/* room for the "Indicazioni" links pinned to the bottom-right corner */
 	.spotlight .content { padding-bottom: 3em; }
+
+	/* Photo sliders fill their whole half, edge to edge and as tall as the text beside them */
+	.spotlight:has(.slider) { align-items: stretch; }
+	.spotlight .image:has(.slider) { display: flex; }
+	.spotlight .image .slider { max-width: none; margin: 0; min-height: 28em; box-shadow: none; }
+	.spotlight .image .slides,
+	.spotlight .image .slide-item { height: 100%; }
+	.spotlight .image .slide-item img { height: 100%; aspect-ratio: auto; }
 }
 
 /* Sage line above the closing "Ci vediamo il 5 giugno!" section */
