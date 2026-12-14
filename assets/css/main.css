@@ -4113,7 +4113,7 @@ body.is-mobile.landing .wrapper.style4 {
 @media screen and (max-width: 980px) {
 	body.is-mobile.landing #banner,
 	body.is-mobile.landing .wrapper.style4 {
-		background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../../images/banner-mobile.jpg");
+		background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../../images/banner.jpg");
 	}
 }
 
@@ -4470,12 +4470,12 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 /* Sage line above the closing "Ci vediamo il 5 giugno!" section */
 #cta { border-top: 2px solid #8fa88a; }
 
-/* Phones: fill the whole screen with the portrait Paris photo, anchored to the bottom and shifted
+/* Phones: fill the whole screen with the desktop Paris photo, anchored to the bottom and shifted
    right so the couple stays fully in frame (the tower is partly cropped on narrow screens) */
 @media screen and (max-width: 980px) {
 	body.is-mobile.landing #banner {
 		background-size: cover, cover;
-		background-position: center, 85% bottom;
+		background-position: center, 92% bottom;
 		background-repeat: no-repeat;
 	}
 }
@@ -4666,7 +4666,7 @@ body.landing #page-wrapper {
 	body.is-mobile.landing #banner {
 		background-image:
 			linear-gradient(rgba(143, 168, 138, 0.15) 0%, rgba(47, 62, 52, 0.55) 25%, rgba(47, 62, 52, 0.55) 55%, rgba(143, 168, 138, 0.15) 75%),
-			url("../../images/banner-mobile.jpg");
+			url("../../images/banner.jpg");
 	}
 }
 #banner h2, #banner p { text-shadow: 0 2px 14px rgba(31, 42, 30, 0.6); }
