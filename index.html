@@ -53,9 +53,8 @@
 						<cite>Eugenio in Via Di Gioia, <em>Facciamo a metà</em></cite>
 					</blockquote>
 					<p>
-						Dopo tanti anni insieme abbiamo deciso di dirci "sì" circondati dalle persone che amiamo.
-						Sarà una giornata semplice e piena di gioia: l'unica cosa che vi chiediamo è di portare il
-						vostro sorriso.
+						Dopo tanti anni insieme, ci sposiamo!<br />Sarà una giornata semplice, come piace a noi, piena di
+						gioia e di persone a cui vogliamo bene. Portate il vostro sorriso: al resto pensiamo noi.
 					</p>
 				</header>
 
@@ -128,17 +127,27 @@
 				<div class="image"><img src="images/Claudia_Marco.jpg" alt="Claudia e Marco sorridenti, mano nella mano, su una terrazza con vista sulle colline" loading="lazy" /></div>
 				<div class="content">
 					<h2>Conferma la tua presenza!</h2>
-					<p>Siamo contenti di poter festeggiare questo traguardo insieme a voi!</p>
+					<p>Abbiamo condiviso con voi tanti momenti belli: manca solo il più importante!</p>
 					<ul class="actions rsvp-actions">
 						<li><a href="#rsvp-modal" class="button primary open-modal" data-modal="#rsvp-modal">Conferma presenza</a></li>
 					</ul>
 				</div>
 			</section>
 			<section class="spotlight">
-				<div class="image trip-image"><span class="icon solid fa-plane-departure"><span class="label">Viaggio di nozze</span></span></div>
+				<div class="image trip-image">
+					<img src="images/viaggio/rio.jpg" alt="Il Cristo Redentore e la baia di Rio de Janeiro" loading="lazy" />
+					<img src="images/viaggio/iguacu.jpg" alt="Le cascate di Iguaçu" loading="lazy" />
+					<img src="images/viaggio/escadaria.jpg" alt="L'Escadaria Selarón a Rio de Janeiro" loading="lazy" />
+					<img src="images/viaggio/salvador.jpg" alt="Le case colorate di Salvador de Bahia" loading="lazy" />
+					<img src="images/viaggio/lencois.jpg" alt="Le dune e le lagune dei Lençóis Maranhenses" loading="lazy" />
+				</div>
 				<div class="content">
 					<h2>Il nostro viaggio di nozze</h2>
-					<p>Ci stiamo ancora lavorando! Ma un posto dove la <em>saudade</em> regna sovrana potrebbe essere la nostra meta!</p>
+					<p>Vamos! Il Brasile ci aspetta. Venite a scoprire dove ci porterà il nostro primo viaggio da sposi!</p>
+					<ul class="actions rsvp-actions trip-actions">
+						<li><a href="#trip-modal" class="button primary open-modal" data-modal="#trip-modal">Scopri di più</a></li>
+						<li><a href="#trip-modal" class="button open-modal" data-modal="#trip-modal" data-gift="true">Contribuisci al viaggio</a></li>
+					</ul>
 				</div>
 			</section>
 		</section>
@@ -240,6 +249,43 @@
 			<h2 id="rsvp-modal-title">Conferma la tua presenza</h2>
 			<!-- Sostituire src con il link "Incorpora" del Google Form (Invia > icona <> ) -->
 			<iframe class="modal-form" data-src="https://docs.google.com/forms/d/e/1FAIpQLSc5f5fbjo9g50GyEFdN_BAciAA2QcIECPaC7C_McC_0uWNuDQ/viewform?embedded=true" width="640" height="1156" frameborder="0" marginheight="0" marginwidth="0">Caricamento…</iframe>
+		</div>
+	</div>
+
+	<!-- Viaggio di nozze Modal -->
+	<div id="trip-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="trip-modal-title" aria-hidden="true">
+		<div class="modal-overlay" data-close-modal></div>
+		<div class="modal-content">
+			<button type="button" class="modal-close" data-close-modal aria-label="Chiudi">&times;</button>
+			<h2 id="trip-modal-title">Il nostro viaggio di nozze</h2>
+			<div class="modal-text trip-carousel" tabindex="0" role="region" aria-labelledby="trip-modal-title">
+				<div class="slider" id="trip-slider" role="region" aria-roledescription="carosello" aria-label="Tappe del viaggio">
+					<div class="slides">
+						<div class="slide-item"><img data-src="images/viaggio/rio.jpg" alt="Il Cristo Redentore sul Corcovado e la baia di Rio de Janeiro dall'alto" /><h3>Rio de Janeiro</h3><p>In funivia fino in cima al Pan di Zucchero, a 396 metri sul livello del mare, per una vista spettacolare sulla baia e le isole. Poi il Corcovado, nel Parco Nazionale di Tijuca, dove si trova il celebre Cristo Redentore.</p></div>
+						<div class="slide-item"><img data-src="images/viaggio/escadaria.jpg" alt="L'Escadaria Selarón, la scalinata di piastrelle colorate" /><h3>Santa Teresa</h3><p>Il quartiere bohémien di Rio, con strade acciottolate, antiche dimore coloniali e un'atmosfera artistica unica. Qui c'è l'Escadaria Selarón, una scalinata decorata con piastrelle colorate provenienti da tutto il mondo.</p></div>
+						<div class="slide-item"><img data-src="images/viaggio/iguacu.jpg" alt="Le cascate di Iguaçu e le passerelle immerse nella foresta" /><h3>Le cascate di Iguaçu</h3><p>Nel cuore di una foresta lussureggiante, tra tucani e colibrì, sul confine tra Argentina e Brasile. Dalla piattaforma sospesa sull'orlo della Garganta do Diablo al sentiero panoramico su oltre 240 cascate.</p></div>
+						<div class="slide-item"><img data-src="images/viaggio/sao-luis.jpg" alt="I tetti rossi del centro di São Luís affacciato sull'acqua" /><h3>São Luís</h3><p>Una città dall'atmosfera unica, affacciata sull'oceano e custode di un prezioso patrimonio culturale: è la porta d'accesso ai Lençóis Maranhenses.</p></div>
+						<div class="slide-item"><img data-src="images/viaggio/lencois.jpg" alt="Dune bianche e lagune verdi e azzurre dei Lençóis Maranhenses" /><h3>Lençóis Maranhenses</h3><p>Oltre 1.500 km² di dune bianche a perdita d'occhio. Alla Lagoa Bonita ci si immerge in acque cristalline: un'oasi nel deserto, dove il contrasto tra sabbia bianca e acqua azzurra è davvero magico.</p></div>
+						<div class="slide-item"><img data-src="images/viaggio/preguicas.jpg" alt="Una barca sul Rio Preguiças con le dune sullo sfondo" /><h3>Rio Preguiças</h3><p>In barca lungo il fiume, tra fitte mangrovie e piccoli villaggi pittoreschi, fino al faro di Mandacaru: da lassù la vista a 360 gradi va dalle dune alla foce.</p></div>
+						<div class="slide-item"><img data-src="images/viaggio/salvador.jpg" alt="Le case colorate del Pelourinho, il centro storico di Salvador de Bahia" /><h3>Salvador de Bahia</h3><p>Culla della cultura afro-brasiliana, dall'energia vibrante. Si passeggia nel Pelourinho, il centro storico Patrimonio dell'Umanità Unesco, tra edifici storici, chiese e monumenti barocchi.</p></div>
+					</div>
+					<button type="button" class="prev" aria-label="Tappa precedente">❮</button>
+					<button type="button" class="next" aria-label="Tappa successiva">❯</button>
+				</div>
+			</div>
+			<div class="modal-text trip-gift" tabindex="-1" role="region" aria-label="Contribuisci al viaggio" hidden>
+				<p>Niente servizi di piatti: noi sogniamo cascate, dune e samba! Se volete farci un regalo, potete contribuire al nostro viaggio: vi porteremo con noi in ogni tappa. Obrigado!</p>
+				<!-- DA COMPILARE prima di pubblicare: IBAN -->
+				<dl class="gift-details">
+					<dt>Intestatario</dt>
+					<dd>Marco Giollo &amp; Claudia Giuspoli</dd>
+					<dt>IBAN</dt>
+					<dd id="gift-iban">IBAN DA INSERIRE</dd>
+				</dl>
+				<button type="button" class="button gift-copy">Copia IBAN</button>
+				<p class="gift-status" role="status"></p>
+			</div>
+			<button type="button" class="button primary trip-toggle" data-back="Torna al viaggio">Contribuisci al viaggio</button>
 		</div>
 	</div>
 
