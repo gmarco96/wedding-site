@@ -27,6 +27,7 @@
 		$(function() {
 			Utils.initSlideShow('#gallery-one');
 			Utils.initSlideShow('#gallery-two');
+			Utils.initSlideShow('#trip-slider');
 			window.setTimeout(function() {
 				$body.removeClass('is-preload');
 			}, 50);
@@ -95,35 +96,86 @@
 					.removeAttr('type');
 			});
 
-	// RSVP Modal.
-		var $modal = $('#rsvp-modal'),
-			$modalForm = $modal.find('.modal-form');
+	// Modals: each .open-modal button opens the modal named in its data-modal attribute.
+		var $activeModal = null,
+			modalOpener = null;
 
-		function openModal() {
-			// Load the form lazily, only on first open.
-			if (!$modalForm.attr('src'))
-				$modalForm.attr('src', $modalForm.data('src'));
+		function openModal($modal, opener) {
+			// Load the embedded form and the photos lazily, only on first open.
+			$modal.find('[data-src]').each(function() {
+				if (!$(this).attr('src'))
+					$(this).attr('src', $(this).data('src'));
+			});
 
+			$activeModal = $modal;
+			modalOpener = opener;
 			$modal.addClass('is-visible').attr('aria-hidden', 'false');
 			$body.addClass('modal-open');
 			$modal.find('.modal-close').trigger('focus');
 		}
 
 		function closeModal() {
-			$modal.removeClass('is-visible').attr('aria-hidden', 'true');
+			if (!$activeModal)
+				return;
+
+			// Give focus back to the button that opened the modal, without scrolling the page.
+			if (modalOpener)
+				modalOpener.focus({ preventScroll: true });
+
+			$activeModal.removeClass('is-visible').attr('aria-hidden', 'true');
 			$body.removeClass('modal-open');
+			$activeModal = modalOpener = null;
 		}
 
 		$('.open-modal').on('click', function(event) {
 			event.preventDefault();
-			openModal();
+			openModal($($(this).data('modal')), this);
 		});
 
-		$modal.on('click', '[data-close-modal]', closeModal);
+		$('.modal').on('click', '[data-close-modal]', closeModal);
 
 		$window.on('keydown', function(event) {
-			if (event.key === 'Escape' && $modal.hasClass('is-visible'))
+			if (event.key === 'Escape')
 				closeModal();
+		});
+
+	// Viaggio di nozze: the bottom button switches between the stops and the gift details (IBAN).
+		var $trip = $('#trip-modal'),
+			$tripToggle = $trip.find('.trip-toggle'),
+			$giftStatus = $trip.find('.gift-status'),
+			tripToggleLabel = $tripToggle.text();
+
+		function showGift(show) {
+			$trip.find('.trip-carousel').prop('hidden', show);
+			$trip.find('.trip-gift').prop('hidden', !show);
+			$tripToggle.text(show ? $tripToggle.data('back') : tripToggleLabel);
+			$giftStatus.text('');
+		}
+
+		$tripToggle.on('click', function() {
+			var show = $trip.find('.trip-gift').prop('hidden');
+			showGift(show);
+			$trip.find(show ? '.trip-gift' : '.trip-carousel').trigger('focus');
+		});
+
+		// Each opening starts from the stops, or from the gift details if the button has data-gift.
+		$('[data-modal="#trip-modal"]').on('click', function() { showGift(!!$(this).data('gift')); });
+
+		$trip.find('.gift-copy').on('click', function() {
+			var iban = document.getElementById('gift-iban');
+
+			// No clipboard access: select the IBAN so it can be copied by hand.
+			function selectIban() {
+				window.getSelection().selectAllChildren(iban);
+				$giftStatus.text('IBAN selezionato: ora puoi copiarlo.');
+			}
+
+			if (!navigator.clipboard)
+				return selectIban();
+
+			navigator.clipboard.writeText(iban.textContent.replace(/\s+/g, '')).then(function() {
+				$giftStatus.text('IBAN copiato!');
+			}, selectIban);
 		});
 
 	// Easter egg: a heart and a countdown for whoever opens DevTools.

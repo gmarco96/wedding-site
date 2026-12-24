@@ -4229,7 +4229,7 @@ body.is-mobile.landing #footer {
 .prev {
 	left: 0;
 }
-/* RSVP Modal */
+/* Modals (RSVP, viaggio di nozze) */
 .modal {
 	position: fixed;
 	inset: 0;
@@ -4283,6 +4283,229 @@ body.is-mobile.landing #footer {
 	border-radius: 3px;
 }
 
+.modal-text {
+	overflow-y: auto; /* long texts scroll inside the modal */
+	scrollbar-width: thin;
+	scrollbar-color: #4f6b4b transparent;
+	padding: 0 0.75em;
+	text-align: center;
+	color: #1f2a1e;
+}
+
+.modal-text p:last-child {
+	margin-bottom: 0;
+}
+
+.modal-text em {
+	color: inherit;
+}
+
+/* Viaggio di nozze: carousel with one stop per slide (photo, title, text) */
+.trip-carousel .slider {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-shadow: none;
+}
+
+.trip-carousel .slide-item img {
+	aspect-ratio: 2 / 1;
+	border-radius: 3px;
+}
+
+.trip-carousel h3 {
+	margin: 1.2em 0 0.5em;
+	color: #1f2a1e;
+}
+
+.trip-carousel .slide-item p {
+	margin: 0;
+	padding: 0 1em 2.2em; /* room for the dots */
+}
+
+/* Arrows centred on the photo (half as tall as wide), not on the whole slide */
+.trip-carousel .prev,
+.trip-carousel .next {
+	top: 0;
+	transform: none;
+	margin: calc(25% - 1.3em) 0.5em 0;
+	width: 2.6em;
+	min-width: 0;
+	height: 2.6em;
+	padding: 0;
+	line-height: 2.6em;
+	text-align: center;
+	letter-spacing: 0;
+	border-radius: 50%;
+	background: rgba(31, 42, 30, 0.6) !important;
+	color: #fff !important;
+}
+
+.trip-carousel .dot {
+	box-shadow: none !important;
+}
+
+/* Viaggio di nozze: gift details (IBAN) and the button that shows them */
+.trip-gift:focus {
+	outline: none; /* focused by script only, to move screen readers to the text */
+}
+
+.gift-details {
+	margin: 0 0 1.5em;
+	padding: 1.25em 1em;
+	background: #f3f6f2;
+	border-radius: 3px;
+	color: #2e3b2c;
+}
+
+.gift-details dt {
+	font-size: 0.8em;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+}
+
+.gift-details dd {
+	margin: 0 0 1em;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.gift-details dd:last-child {
+	margin-bottom: 0;
+}
+
+.gift-status {
+	min-height: 1.65em;
+	margin: 0.5em 0 0;
+}
+
+.modal-content .button {
+	font-family: inherit; /* <button> does not inherit the site font by itself */
+}
+
+.modal-content .gift-copy {
+	background: transparent !important;
+	box-shadow: inset 0 0 0 2px #1f2a1e !important;
+	color: #1f2a1e !important;
+}
+
+.modal-content .trip-toggle {
+	flex-shrink: 0;
+	align-self: center;
+	max-width: 100%;
+	height: auto;
+	margin-top: 1.25em;
+	padding: 0.9em 1.75em;
+	line-height: 1.4;
+	white-space: normal; /* the label wraps on phones */
+	background: #ffffff !important;
+	color: #2e3b2c !important;
+}
+
+.modal-content .trip-toggle,
+.modal-content .gift-copy {
+	transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Hover: the button fills with deep sage and lifts slightly */
+.modal-content .trip-toggle:hover,
+.modal-content .trip-toggle:focus-visible,
+.modal-content .gift-copy:hover,
+.modal-content .gift-copy:focus-visible {
+	background: #4f6b4b !important;
+	color: #ffffff !important;
+	box-shadow: 0 0.4em 1em rgba(31, 42, 30, 0.35) !important;
+	transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.modal-content .trip-toggle:hover,
+	.modal-content .gift-copy:hover {
+		transform: none;
+	}
+}
+
+/* Viaggio di nozze: compact sizes, so each stop fits on screen without scrolling */
+#trip-modal .modal-content {
+	max-width: 620px;
+	padding: 1.25em 1.25em 1.25em;
+}
+
+#trip-modal h2 {
+	margin: 0 1.5em 0.75em; /* side room for the close button */
+	font-size: 1.05em;
+	line-height: 1.4;
+	letter-spacing: 0.12em;
+}
+
+#trip-modal .modal-text {
+	font-size: 0.85em;
+	line-height: 1.5;
+}
+
+#trip-modal .modal-text p {
+	letter-spacing: 0.04em;
+}
+
+#trip-modal .slide-item img {
+	aspect-ratio: 5 / 2;
+}
+
+#trip-modal .slide-item h3 {
+	margin: 0.8em 0 0.3em;
+	font-size: 1.05em;
+	line-height: 1.4;
+}
+
+#trip-modal .slide-item p {
+	padding: 0 0.5em 2em;
+}
+
+#trip-modal .slider .dots {
+	bottom: 0.4em;
+}
+
+#trip-modal .prev,
+#trip-modal .next {
+	margin-top: calc(20% - 1.3em); /* half the height of a 5:2 photo */
+}
+
+#trip-modal .trip-gift p:first-child {
+	margin-bottom: 1em;
+}
+
+#trip-modal .gift-details {
+	margin-bottom: 1em;
+	padding: 0.8em;
+}
+
+#trip-modal .gift-details dd {
+	margin-bottom: 0.5em;
+}
+
+#trip-modal .gift-details dd:last-child {
+	margin-bottom: 0;
+}
+
+#trip-modal .gift-copy {
+	height: auto;
+	padding: 0.6em 1.25em;
+	font-size: 0.85em;
+	line-height: 1.4;
+}
+
+#trip-modal .trip-toggle {
+	margin-top: 0.75em;
+	padding: 0.75em 1.25em;
+	font-size: 0.7em;
+}
+
+#trip-modal .modal-close {
+	top: 0.1em;
+	right: 0.1em;
+	font-size: 1.6em;
+}
+
 .modal-close {
 	position: absolute;
 	top: 0.25em;
@@ -4317,27 +4540,95 @@ body.modal-open {
 	}
 }
 
-/* Viaggio di nozze: icon panel in place of a photo */
+/* Viaggio di nozze: photo mosaic, two photos above and three below */
 .spotlight .image.trip-image {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	aspect-ratio: 3 / 2; /* same frame as the photo sliders */
-	background: linear-gradient(135deg, #2e3842 0%, #21b2a6 100%);
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	grid-template-rows: 3fr 2fr;
+	gap: 6px;
+	aspect-ratio: 3 / 2;
 }
 
-.spotlight .image.trip-image .icon:before {
-	font-size: 6em;
-	color: rgba(255, 255, 255, 0.85);
+.spotlight .image.trip-image img {
+	display: block;
+	grid-column: span 2;
+	min-height: 0; /* let the rows, not the photos, set the height */
+	height: 100%;
+	object-fit: cover;
+}
+
+.spotlight .image.trip-image img:nth-child(-n+2) {
+	grid-column: span 3;
+}
+
+/* Desktop: fill the whole half, like the photo sliders */
+@media screen and (min-width: 981px) {
+	.spotlight:has(.trip-image) { align-items: stretch; }
+	.spotlight:has(.trip-image) .content { align-self: center; }
+	.spotlight .image.trip-image { aspect-ratio: auto; height: 28em; }
+}
+
+/* Viaggio di nozze: the two buttons sit side by side and wrap when there is no room */
+@media screen and (min-width: 481px) {
+	ul.actions.trip-actions {
+		flex-wrap: wrap;
+		gap: 0.75em;
+		width: auto;
+		margin-left: 0;
+	}
+
+	ul.actions.trip-actions li {
+		padding: 0;
+	}
+
+	ul.actions.trip-actions .button {
+		padding: 0 1.25em;
+		letter-spacing: 0.12em; /* keeps both buttons on one line on laptops */
+	}
+}
+
+#two .spotlight .trip-actions .button:not(.primary) {
+	box-shadow: inset 0 0 0 2px #ffffff !important;
+	color: #1f2a1e !important;
+}
+
+#two .spotlight .trip-actions .button:not(.primary):hover {
+	background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Opening text: keep its line break on phones too (the theme hides <br> in headers) */
+#one header br {
+	display: inline;
 }
 
 /* Song quote in "Il nostro matrimonio" */
 blockquote.song-quote {
 	border-left: 0;
-	max-width: 36em;
-	margin: 0 auto 2em auto;
-	padding: 0;
+	position: relative;
+	max-width: 44em;
+	margin: 1em auto 2.5em auto;
+	padding: 2.75em 2em 1.75em;
 	text-align: center;
+	background: #f3f6f2; /* card with a big quotation mark on its edge, like the quotes in the photo boxes */
+	border-radius: 5px;
+}
+
+blockquote.song-quote:before {
+	content: '\201C';
+	position: absolute;
+	top: -0.095em; /* the visible mark sits across the top edge of the card */
+	left: 50%;
+	margin-left: -0.24em;
+	font-family: 'Parisienne', cursive;
+	font-size: 9em;
+	font-style: normal;
+	line-height: 1;
+	color: #8fa88a;
+	pointer-events: none;
+}
+
+blockquote.song-quote cite:before {
+	content: '\2014\00a0';
 }
 
 blockquote.song-quote p {
@@ -4435,8 +4726,6 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 #two .spotlight a:not(.button) { color: #1f2a1e !important; border-bottom-color: #ffffff !important; }
 #two .spotlight a:not(.button):hover { border-bottom-color: transparent !important; }
 #two .spotlight .button.primary { background: #ffffff !important; color: #2e3b2c !important; }
-#two .trip-image { background: #a5b9a1 !important; }
-#two .trip-image .icon, #two .trip-image .icon:before { color: #ffffff !important; }
 
 /* Footer: sage */
 #footer { background: #8fa88a !important; }
@@ -4501,7 +4790,6 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 	.features li:before { margin: 0 auto 1em auto; }
 }
 
-.icon.fa-plane-departure { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath transform='matrix(1 0 0 -1 0 448)' d='M624 0c8.83984 0 16 -7.16016 16 -16v-32c0 -8.83984 -7.16016 -16 -16 -16h-608c-8.83984 0 -16 7.16016 -16 16v32c0 8.83984 7.16016 16 16 16h608zM80.5498 106.73l-76.21 82.9697c-7.62012 8.95996 -4.87012 22.7803 5.57031 28.0801l40.1299 20.3701 c2.41504 1.22461 5.18066 1.91504 8.07227 1.91504c2.875 0 5.59277 -0.682617 7.99805 -1.89551l72.3496 -36.4697l103.21 52.3799l-156.22 98.0996c-8.08008 8.87988 -5.5 23.1201 5.16992 28.5303l65.75 33.3701c2.41504 1.22559 5.18164 1.91699 8.07324 1.91699 c3.67383 0 7.08984 -1.11621 9.92676 -3.02734l218.7 -82.0596l98.5098 49.9902c26.7402 13.5596 56.4297 21.4199 86.2803 19.4795c33.5098 -2.17969 51.04 -12.8799 58.25 -27.4502c7.22949 -14.5596 5.23926 -35.1699 -13.0703 -63.6494 c-16.3096 -25.3701 -40.2803 -44.7402 -67.0205 -58.3105l-290.96 -147.649c-8.88574 -4.51562 -19.001 -7.10645 -29.6396 -7.12012l-130.54 -0.180664c-9.22949 -0.00976562 -18.0498 3.87012 -24.3301 10.7109z'/%3E%3C/svg%3E"); }
 .icon.fa-calendar-alt { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath transform='matrix(1 0 0 -1 0 448)' d='M0 -16v272h448v-272c0 -26.5 -21.5 -48 -48 -48h-352c-26.5 0 -48 21.5 -48 48zM320 180v-40c0 -6.59961 5.40039 -12 12 -12h40c6.59961 0 12 5.40039 12 12v40c0 6.59961 -5.40039 12 -12 12h-40c-6.59961 0 -12 -5.40039 -12 -12zM320 52v-40 c0 -6.59961 5.40039 -12 12 -12h40c6.59961 0 12 5.40039 12 12v40c0 6.59961 -5.40039 12 -12 12h-40c-6.59961 0 -12 -5.40039 -12 -12zM192 180v-40c0 -6.59961 5.40039 -12 12 -12h40c6.59961 0 12 5.40039 12 12v40c0 6.59961 -5.40039 12 -12 12h-40 c-6.59961 0 -12 -5.40039 -12 -12zM192 52v-40c0 -6.59961 5.40039 -12 12 -12h40c6.59961 0 12 5.40039 12 12v40c0 6.59961 -5.40039 12 -12 12h-40c-6.59961 0 -12 -5.40039 -12 -12zM64 180v-40c0 -6.59961 5.40039 -12 12 -12h40c6.59961 0 12 5.40039 12 12v40 c0 6.59961 -5.40039 12 -12 12h-40c-6.59961 0 -12 -5.40039 -12 -12zM64 52v-40c0 -6.59961 5.40039 -12 12 -12h40c6.59961 0 12 5.40039 12 12v40c0 6.59961 -5.40039 12 -12 12h-40c-6.59961 0 -12 -5.40039 -12 -12zM400 384c26.5 0 48 -21.5 48 -48v-48h-448v48 c0 26.5 21.5 48 48 48h48v48c0 8.7998 7.2002 16 16 16h32c8.7998 0 16 -7.2002 16 -16v-48h128v48c0 8.7998 7.2002 16 16 16h32c8.7998 0 16 -7.2002 16 -16v-48h48z'/%3E%3C/svg%3E"); }
 .icon.fa-church { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath transform='matrix(1 0 0 -1 0 448)' d='M464.46 201.32c9.63965 -5.78027 15.54 -16.2002 15.54 -27.4404v-237.88h-96v96c0 35.3496 -28.6504 64 -64 64s-64 -28.6504 -64 -64v-96h-96v237.88c0 11.6572 6.21387 21.8467 15.54 27.4404l112.46 67.4795v51.2002h-48c-8.83984 0 -16 7.16016 -16 16v32 c0 8.83984 7.16016 16 16 16h48v48c0 8.83984 7.16016 16 16 16h32c8.83984 0 16 -7.16016 16 -16v-48h48c8.83984 0 16 -7.16016 16 -16v-32c0 -8.83984 -7.16016 -16 -16 -16h-48v-51.2002zM0 52.04c0.00292969 13.1953 7.97949 24.5215 19.3896 29.4199l108.61 46.54 v-192h-112c-8.83984 0 -16 7.16016 -16 16v100.04zM620.61 81.46c11.7598 -5.0498 19.3896 -16.6201 19.3896 -29.4199v-100.04c0 -8.83984 -7.16016 -16 -16 -16h-112v192z'/%3E%3C/svg%3E"); }
 .icon.fa-glass-cheers { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath transform='matrix(1 0 0 -1 0 448)' d='M639.4 14.4004c1.69922 -4.10059 -0.300781 -8.7002 -4.30078 -10.4004l-162.399 -67.4004c-4 -1.69922 -8.7002 0.200195 -10.4004 4.30078c-8.5 20.3994 1.2002 43.7998 21.6006 52.2998l22.0996 9.2002l-39.2998 103.6 c-4.40039 -0.5 -8.7998 -1.2998 -13.1006 -1.2998c-51.6992 0 -99.3994 33.0996 -113.399 85.2998l-20.2002 75.4004l-20.2002 -75.4004c-14 -52.2002 -61.7002 -85.2998 -113.399 -85.2998c-4.30078 0 -8.7002 0.799805 -13.1006 1.2998l-39.3994 -103.6l22.0996 -9.2002 c20.4004 -8.5 30 -31.9004 21.5996 -52.2998c-1.69922 -4.10059 -6.2998 -6 -10.3994 -4.30078l-162.3 67.4004c-4.10059 1.7002 -6 6.40039 -4.30078 10.5c8.5 20.4004 31.8008 30.0996 52.2002 21.5996l22.1006 -9.19922l38.6992 101.899 c-47.8994 34.9004 -64.6992 100.2 -34.5 152.7l86.6006 150.5c8 13.9004 25.0996 19.7998 40 13.5996l114.3 -47.3994l114.3 47.3994c14.9004 6.10059 32 0.300781 40 -13.5996l86.6006 -150.5c30.2998 -52.5 13.3994 -117.8 -34.5 -152.8l38.6992 -101.9l22.1006 9.2002 c20.3994 8.5 43.7998 -1.2002 52.2002 -21.5996zM275.9 285.9l18.8994 70.6992l-94.5 39.2002l-36.5 -63.3994zM364.1 285.9l112.101 46.5l-36.5 63.3994l-94.5 -39.2002z'/%3E%3C/svg%3E"); }
@@ -4595,32 +4883,33 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 	#schedule .timeline li { grid-template-columns: 3.6em 2.8em 1fr; column-gap: 0.75em; }
 }
 
-/* Personal quotes in the photo boxes: a Parisienne quotation mark, slightly larger italic text
-   and a short white line that separates them from the practical details below */
+/* Personal quotes in the photo boxes: a light card with a Parisienne quotation mark across its
+   top edge, italic text between quotation marks and your signature */
 #two .spotlight .box-quote {
 	position: relative;
 	font-size: 1.1em;
 	line-height: 1.55;
-	margin-bottom: 1.25em;
-	padding-top: 1.6em; /* room for the quotation mark above the text */
-	padding-bottom: 1.25em;
+	margin: 1.75em 0 1.25em;
+	padding: 1.4em 1.4em 0.9em;
+	background: rgba(255, 255, 255, 0.22);
+	border-left: 4px solid #ffffff;
+	border-radius: 0 5px 5px 0;
 }
 #two .spotlight .box-quote:before {
-	/* big faint quotation mark above the quote. In Parisienne the visible mark sits inside its
-	   character box from 0.14em to 0.34em across and 0.02em to 0.17em down, so the offsets below
-	   are relative to the mark itself, not to the box */
+	/* In Parisienne the visible mark sits inside its character box from 0.14em to 0.34em across
+	   and 0.02em to 0.17em down, so the offsets below are relative to the mark, not to the box */
 	content: '\201C';
 	position: absolute;
-	top: 0;
-	left: -0.13em;
+	top: -0.095em;
+	left: 0;
 	font-family: 'Parisienne', cursive;
 	font-size: 8em;
 	line-height: 1;
-	color: rgba(255, 255, 255, 0.45);
+	color: #ffffff;
 	pointer-events: none;
 }
-#two .spotlight .box-quote em,
-#two .spotlight .box-quote .box-quote-sig { position: relative; z-index: 1; }
+#two .spotlight .box-quote em:before { content: '\201C'; }
+#two .spotlight .box-quote em:after { content: '\201D'; }
 
 /* your signature under the quote, in the banner's script */
 #two .spotlight .box-quote .box-quote-sig {
@@ -4631,19 +4920,10 @@ body, #page-wrapper { background-color: #ffffff !important; color: #4f5d4c !impo
 	font-size: 1.45em;
 	line-height: 1.2;
 	text-align: right;
-	color: #ffffff;
-}
-#two .spotlight .box-quote:after {
-	content: '';
-	position: absolute;
-	left: 0;
-	bottom: 0;
-	width: 3em;
-	height: 2px;
-	background: #ffffff;
+	color: #1f2a1e;
 }
 @media screen and (max-width: 980px) {
-	#two .spotlight .box-quote:after { left: 50%; transform: translateX(-50%); }
+	#two .spotlight .box-quote { border-left: 0; border-radius: 5px; }
 	#two .spotlight .box-quote:before { left: 50%; margin-left: -0.24em; } /* centres the visible mark */
 	#two .spotlight .box-quote .box-quote-sig { text-align: center; }
 }
